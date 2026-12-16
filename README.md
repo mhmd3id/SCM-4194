@@ -1,4 +1,4 @@
-﻿# SCM-4194 — Training Microservices & API Integration
+# SCM-4194 � Training Microservices & API Integration
 
 - **Student ID:** `2024193`
 - **Assignment Number (N):** `4194`
@@ -6,7 +6,7 @@
 - **Service A:** `Enrolment Service` (REST CRUD + Swagger/OpenAPI, SOAP 1.1 + WSDL, WebSocket, JWT Auth/RBAC, gRPC Client)
 - **Service B:** `Seat Capacity Service` (gRPC Server + Capacity & Reservation State + Duplicate Release Guard + Reset)
 - **Kubernetes Namespace:** `scm-4194`
-- **GitHub Repository (Private):** `SCM-4194`
+- **GitHub Repository (Public):** `SCM-4194`
 
 ## Initial Resources & Mandatory Business Rules
 - **Initial Capacities:**
