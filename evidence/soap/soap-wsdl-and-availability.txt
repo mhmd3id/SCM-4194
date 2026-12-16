@@ -1,0 +1,3 @@
+﻿=== SOAP 1.1 RESPONSE (4194-R1) ===
+<Envelope xmlns="http://schemas.xmlsoap.org/soap/envelope/"><Body><GetResourceAvailabilityResponse xmlns="http://scm-4194.local/training/availability"><ResourceId>4194-R1</ResourceId><InitialCapacity>4214</InitialCapacity><AvailableCapacity>4214</AvailableCapacity></GetResourceAvailabilityResponse></Body></Envelope>
+=== WSDL SNIPPET ===

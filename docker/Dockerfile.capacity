@@ -1,0 +1,13 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY contracts/ contracts/
+COPY src/SeatCapacityService/ src/SeatCapacityService/
+RUN dotnet publish src/SeatCapacityService/SeatCapacityService.csproj -c Release -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+WORKDIR /app
+COPY --from=build /app/publish .
+ENV ASPNETCORE_ENVIRONMENT=Production
+ENV Server__GrpcPort=5002
+EXPOSE 5002
+ENTRYPOINT ["dotnet", "SeatCapacityService.dll"]

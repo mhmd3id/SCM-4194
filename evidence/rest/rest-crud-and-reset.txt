@@ -1,0 +1,57 @@
+﻿=== CREATED (201) ===
+{
+    "id":  "ENR-a0365f46",
+    "reservationId":  "RES-862a3b27",
+    "teamId":  "TEAM-EVID",
+    "courseId":  "CRS-4194",
+    "resourceId":  "4194-R1",
+    "seats":  2,
+    "status":  "Active",
+    "createdAtUtc":  "2026-12-16T19:30:04.3427598Z",
+    "updatedAtUtc":  "2026-12-16T19:30:04.34276Z"
+}
+=== UPDATED BY ADMIN (200) ===
+{
+    "id":  "ENR-a0365f46",
+    "reservationId":  "RES-862a3b27",
+    "teamId":  "TEAM-EVID",
+    "courseId":  "CRS-4194",
+    "resourceId":  "4194-R1",
+    "seats":  3,
+    "status":  "Active",
+    "createdAtUtc":  "2026-12-16T19:30:04.3427598Z",
+    "updatedAtUtc":  "2026-12-16T19:30:04.4183467Z"
+}
+=== CANCELLED BY ADMIN (200) ===
+{
+    "id":  "ENR-a0365f46",
+    "reservationId":  "RES-862a3b27",
+    "teamId":  "TEAM-EVID",
+    "courseId":  "CRS-4194",
+    "resourceId":  "4194-R1",
+    "seats":  3,
+    "status":  "Cancelled",
+    "createdAtUtc":  "2026-12-16T19:30:04.3427598Z",
+    "updatedAtUtc":  "2026-12-16T19:30:04.4435241Z"
+}
+=== RESET BY ADMIN (200) ===
+{
+    "message":  "State reset to initial configuration.",
+    "resources":  [
+                      {
+                          "resourceId":  "4194-R1",
+                          "initialCapacity":  4214,
+                          "availableCapacity":  4214
+                      },
+                      {
+                          "resourceId":  "4194-R2",
+                          "initialCapacity":  4219,
+                          "availableCapacity":  4219
+                      },
+                      {
+                          "resourceId":  "4194-R3",
+                          "initialCapacity":  4224,
+                          "availableCapacity":  4224
+                      }
+                  ]
+}

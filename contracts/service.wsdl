@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://scm-4194.local/training/availability"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             targetNamespace="http://scm-4194.local/training/availability"
+             xmlns="http://schemas.xmlsoap.org/wsdl/">
+
+  <types>
+    <xsd:schema targetNamespace="http://scm-4194.local/training/availability">
+      <xsd:element name="GetResourceAvailabilityRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ResourceId" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="GetResourceAvailabilityResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ResourceId" type="xsd:string" />
+            <xsd:element name="InitialCapacity" type="xsd:int" />
+            <xsd:element name="AvailableCapacity" type="xsd:int" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="GetResourceAvailabilityInput">
+    <part name="parameters" element="tns:GetResourceAvailabilityRequest" />
+  </message>
+
+  <message name="GetResourceAvailabilityOutput">
+    <part name="parameters" element="tns:GetResourceAvailabilityResponse" />
+  </message>
+
+  <portType name="AvailabilitySoapPortType">
+    <operation name="GetResourceAvailability">
+      <input message="tns:GetResourceAvailabilityInput" />
+      <output message="tns:GetResourceAvailabilityOutput" />
+    </operation>
+  </portType>
+
+  <binding name="AvailabilitySoap11Binding" type="tns:AvailabilitySoapPortType">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document" />
+    <operation name="GetResourceAvailability">
+      <soap:operation soapAction="http://scm-4194.local/training/availability/GetResourceAvailability" style="document" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+  </binding>
+
+  <service name="AvailabilitySoapService">
+    <port name="AvailabilitySoap11Port" binding="tns:AvailabilitySoap11Binding">
+      <soap:address location="http://localhost:5001/soap/availability" />
+    </port>
+  </service>
+</definitions>

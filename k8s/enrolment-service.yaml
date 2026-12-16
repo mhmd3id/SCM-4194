@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: enrolment-service
+  namespace: scm-4194
+spec:
+  type: ClusterIP
+  selector:
+    app: enrolment-service
+  ports:
+    - name: http
+      protocol: TCP
+      port: 5001
+      targetPort: 5001

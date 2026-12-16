@@ -1,0 +1,4 @@
+﻿Subscribed to resource '4194-R1' via ws://localhost:5000/ws/enrolments
+Verified ack message on subscribe
+Verified real-time Updated event with remainingCapacity=4209
+Verified real-time Cancelled event with remainingCapacity=4212

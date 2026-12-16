@@ -1,0 +1,2 @@
+﻿PUT with User role returned HTTP Status: 403
+PUT with Admin role succeeded for enrolment: ENR-a0365f46 with seats: 3

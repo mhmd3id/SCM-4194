@@ -1,0 +1,80 @@
+﻿=== scripts/generate-token.ps1 ===
+param(
+    [string]$Role = "User",
+    [int]$ExpireMinutes = 60
+)
+
+$Secret = $env:JWT_SIGNING_KEY
+if ([string]::IsNullOrWhiteSpace($Secret) -or $Secret.Length -lt 32) {
+    Write-Error "Set `$env:JWT_SIGNING_KEY first (minimum 32 characters)."
+    exit 1
+}
+
+$Issuer = if ($env:JWT_ISSUER) { $env:JWT_ISSUER } else { "SCM-4194-AuthServer" }
+$Audience = if ($env:JWT_AUDIENCE) { $env:JWT_AUDIENCE } else { "SCM-4194-TrainingApi" }
+$Now = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+$Exp = $Now + ($ExpireMinutes * 60)
+
+function ConvertTo-Base64Url([byte[]]$Bytes) {
+    return [Convert]::ToBase64String($Bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_')
+}
+
+$HeaderJson = '{"alg":"HS256","typ":"JWT"}'
+$PayloadObj = @{
+    sub = "student-2024193-$($Role.ToLower())"
+    role = $Role
+    "http://schemas.microsoft.com/ws/2008/06/identity/claims/role" = $Role
+    iss = $Issuer
+    aud = $Audience
+    iat = $Now
+    exp = $Exp
+}
+$PayloadJson = ($PayloadObj | ConvertTo-Json -Compress)
+
+$SigningInput = "$(ConvertTo-Base64Url([Text.Encoding]::UTF8.GetBytes($HeaderJson))).$(ConvertTo-Base64Url([Text.Encoding]::UTF8.GetBytes($PayloadJson)))"
+$Hmac = New-Object System.Security.Cryptography.HMACSHA256
+$Hmac.Key = [Text.Encoding]::UTF8.GetBytes($Secret)
+$Sig = ConvertTo-Base64Url($Hmac.ComputeHash([Text.Encoding]::ASCII.GetBytes($SigningInput)))
+
+Write-Output "$SigningInput.$Sig"
+
+=== scripts/generate-token.sh ===
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROLE="${1:-User}"
+EXPIRE_MINUTES="${2:-60}"
+ISSUER="${JWT_ISSUER:-SCM-4194-AuthServer}"
+AUDIENCE="${JWT_AUDIENCE:-SCM-4194-TrainingApi}"
+SECRET="${JWT_SIGNING_KEY:-}"
+
+if [ -z "$SECRET" ]; then
+  echo "ERROR: Set JWT_SIGNING_KEY environment variable first (min 32 chars)." >&2
+  exit 1
+fi
+
+python3 - "$ROLE" "$EXPIRE_MINUTES" "$ISSUER" "$AUDIENCE" "$SECRET" <<'PY'
+import base64, hashlib, hmac, json, sys, time
+
+role, exp_min, issuer, audience, secret = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5]
+now = int(time.time())
+
+def b64url(data: bytes) -> str:
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
+
+header = {"alg": "HS256", "typ": "JWT"}
+payload = {
+    "sub": f"student-2024193-{role.lower()}",
+    "role": role,
+    "http://schemas.microsoft.com/ws/2008/06/identity/claims/role": role,
+    "iss": issuer,
+    "aud": audience,
+    "iat": now,
+    "exp": now + (exp_min * 60)
+}
+
+signing_input = f"{b64url(json.dumps(header, separators=(',', ':')).encode())}.{b64url(json.dumps(payload, separators=(',', ':')).encode())}"
+sig = hmac.new(secret.encode("utf-8"), signing_input.encode("ascii"), hashlib.sha256).digest()
+print(f"{signing_input}.{b64url(sig)}")
+PY
+

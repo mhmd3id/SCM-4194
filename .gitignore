@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+.env
+*.secret
+k8s/secrets.yaml

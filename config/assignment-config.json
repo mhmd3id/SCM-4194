@@ -1,0 +1,23 @@
+{
+  "studentId": "2024193",
+  "assignmentNumber": 4194,
+  "projectName": "Training",
+  "serviceAName": "EnrolmentService",
+  "serviceBName": "SeatCapacityService",
+  "kubernetesNamespace": "scm-4194",
+  "githubRepository": "SCM-4194",
+  "dockerImages": {
+    "enrolmentService": "transaction-service-4194",
+    "capacityService": "availability-service-4194"
+  },
+  "resources": [
+    { "resourceId": "4194-R1", "initialCapacity": 4214 },
+    { "resourceId": "4194-R2", "initialCapacity": 4219 },
+    { "resourceId": "4194-R3", "initialCapacity": 4224 }
+  ],
+  "businessRules": {
+    "oneActiveEnrolmentPerTeamPerCourse": true,
+    "minSeatsPerEnrolment": 1,
+    "maxSeatsPerEnrolment": 5
+  }
+}

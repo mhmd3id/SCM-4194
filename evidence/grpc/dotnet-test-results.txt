@@ -1,0 +1,20 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+  SeatCapacityService -> C:\configration project\SCM-4194\SCM-4194\src\SeatCapacityService\bin\Release\net8.0\SeatCapacityService.dll
+  EnrolmentService -> C:\configration project\SCM-4194\SCM-4194\src\EnrolmentService\bin\Release\net8.0\EnrolmentService.dll
+  UnitTests -> C:\configration project\SCM-4194\SCM-4194\tests\UnitTests\bin\Release\net8.0\UnitTests.dll
+Test run for C:\configration project\SCM-4194\SCM-4194\tests\UnitTests\bin\Release\net8.0\UnitTests.dll (.NETCoreApp,Version=v8.0)
+  IntegrationTests -> C:\configration project\SCM-4194\SCM-4194\tests\IntegrationTests\bin\Release\net8.0\IntegrationTests.dll
+Test run for C:\configration project\SCM-4194\SCM-4194\tests\IntegrationTests\bin\Release\net8.0\IntegrationTests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.2 (x64)
+
+VSTest version 17.11.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 9 ms - UnitTests.dll (net8.0)
+
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: < 1 ms - IntegrationTests.dll (net8.0)

@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: seat-capacity-service
+  namespace: scm-4194
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: seat-capacity-service
+  template:
+    metadata:
+      labels:
+        app: seat-capacity-service
+    spec:
+      containers:
+        - name: seat-capacity-service
+          image: availability-service-4194:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5002
+          env:
+            - name: Server__GrpcPort
+              value: "5002"
+            - name: Resources__4194-R1
+              value: "4214"
+            - name: Resources__4194-R2
+              value: "4219"
+            - name: Resources__4194-R3
+              value: "4224"
