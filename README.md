@@ -1,4 +1,4 @@
-# SCM-4194 — Training Microservices & API Integration
+# SCM-4194 â€” Training Microservices & API Integration
 
 - **Student ID:** `2024193`
 - **Assignment Number (N):** `4194`
